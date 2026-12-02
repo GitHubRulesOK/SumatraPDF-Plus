@@ -2,7 +2,7 @@
 REM IMPORTANT DO NOT remove the c# comment marker above (/*) even though CMD will grumble that it is not a command
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc /nologo /target:winexe /platform:x86 "%~0"
 
-Echo if no error messages show then this cmd should have built built "%~dpn0.exe"
+Echo If no error messages shown above, then this cmd should have built "%~dpn0.exe"
 if exist "%~dpn0.exe" echo "%~dpn0.exe" is now present so needs copy to the SumatraPDF settings folder.
 pause
 
