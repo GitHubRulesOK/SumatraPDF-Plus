@@ -37,7 +37,7 @@ Edit the example below to use your own Windows account name.
 The first quoted parameter is the executable path.
 The second quoted parameter is the target folder containing SumatraPDF-settings.txt.
 
-SumatraPDF passes the currently viewed document filename to external viewers. Consequently, the this manager
+SumatraPDF passes the currently viewed document filename to external viewers. Consequently, this manager
 must use the supplied second parameter for its settings folder, rather than interpreting the first received
 argument as that folder. Both paths should be edited to suit your installation.
 
