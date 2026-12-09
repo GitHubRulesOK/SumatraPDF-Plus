@@ -24,7 +24,6 @@ path: L:\SumatraPDF\NG\26-12-09\wasm\Stellenanzeige.-.careers.teamviewer.com.pdf
 rect: 1 187.00 89.00 208.00 7.00
 text: RESEARCH & DEVELOPMENT · LINZ · HYBRID
 
-
 */
 using System;
 using System.Runtime.InteropServices;
@@ -40,29 +39,22 @@ class GetPos
     const int TIMEOUT = 5000;
     // ---------------- DDEML ----------------
     delegate IntPtr DdeCallback(int uType, int uFmt, IntPtr hConv, IntPtr hsz1, IntPtr hsz2, IntPtr hData, IntPtr dwData1, IntPtr dwData2);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-    static extern int DdeInitializeW(out IntPtr pidInst, DdeCallback pfnCallback, int afCmd, int ulRes);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-    static extern IntPtr DdeCreateStringHandleW(IntPtr idInst, string psz, int iCodePage);
-    [DllImport("user32.dll")]
-    static extern IntPtr DdeConnect(IntPtr idInst, IntPtr hszService, IntPtr hszTopic, IntPtr pCC);
-    [DllImport("user32.dll")]
-    static extern IntPtr DdeClientTransaction(byte[] pData, int cbData, IntPtr hConv, IntPtr hszItem, int wFmt, int wType, int dwTimeout, out int pdwResult);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int DdeInitializeW(out IntPtr pidInst, DdeCallback pfnCallback, int afCmd, int ulRes);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr DdeCreateStringHandleW(IntPtr idInst, string psz, int iCodePage);
+    [DllImport("user32.dll")] static extern IntPtr DdeConnect(IntPtr idInst, IntPtr hszService, IntPtr hszTopic, IntPtr pCC);
+    [DllImport("user32.dll")] static extern IntPtr DdeClientTransaction(byte[] pData, int cbData, IntPtr hConv, IntPtr hszItem, int wFmt, int wType, int dwTimeout, out int pdwResult);
     [DllImport("user32.dll")] static extern int DdeGetData(IntPtr hData, byte[] pDst, int cbMax, int cbOff);
     [DllImport("user32.dll")] static extern bool DdeDisconnect(IntPtr hConv);
     [DllImport("user32.dll")] static extern bool DdeFreeStringHandle(IntPtr idInst, IntPtr hsz);
     [DllImport("user32.dll")] static extern bool DdeUninitialize(IntPtr idInst);
     // ---------------------------------------------------------
-    static IntPtr DdeCallbackProc(
-        int uType, int uFmt, IntPtr hConv,
-        IntPtr hsz1, IntPtr hsz2,
-        IntPtr hData, IntPtr dwData1, IntPtr dwData2)
+    static IntPtr DdeCallbackProc(int uType, int uFmt, IntPtr hConv, IntPtr hsz1, IntPtr hsz2, IntPtr hData, IntPtr dwData1, IntPtr dwData2)
     {
         return IntPtr.Zero; // NO need ? to handle any callbacks for a simple client.
     }
     static void Main(string[] args)
     {
-        // defaults to [GetMousePos], but any known string is accepted.
+        // defaults to [GetMousePos], but any known string is accepted. Currently [GetFileState()] and/or [GetSelection()]
         string item = args.Length > 0 ? args[0] : "[GetMousePos]";
         IntPtr inst;
         int ret = DdeInitializeW( out inst, DdeCallbackProc, APPCLASS_STANDARD | APPCMD_CLIENTONLY, 0);
