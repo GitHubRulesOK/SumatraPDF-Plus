@@ -16,7 +16,8 @@ The console version SumatraGET.exe is more for testing / cmd use. Thus now the p
 A typical query may be "SumatraGET.exe [GetFileState()][GetMousePos][GetSelection()]" this works well for PDF,
 however the latest way ePub data is output may not be as per expectations thus page numbers may be less use.
 
-This version has been updated to use Unicode so a reply can now include UTF symbols and accents
+This version has been updated to use Unicode so a reply can now include UTF symbols and accents.
+If SummatraPDF is not in serving mode you will only see "DdeConnect failed."
 
 Tested output
 sumatraget  [GetSelection()]
