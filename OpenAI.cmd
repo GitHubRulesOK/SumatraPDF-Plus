@@ -31,7 +31,7 @@ using a text file as "%1" or copy and paste via clipboard
 
 OR
 
-SelectionHandler
+SelectionHandler [
 	[
 		Exe = "c:\path to this compiled\OpenAI.exe"  "$${selectionfile}"
 		Name = Send selection to ChatGPT
