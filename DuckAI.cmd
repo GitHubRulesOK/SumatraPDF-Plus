@@ -15,8 +15,8 @@ This file is a means to provide a WinForm Dialog for online DuckAI with a range 
 
 NOTE: On Windows 7, system fonts may be configured above 100%. This can make the compact form appear overcrowded.
       Adjust the compensation factor below if necessary. SEE BELOW  // User-adjustable font scale. 
-      Designed to be built as one common Windows 7+ x32/x64 exe that can used with installed or portable SumatraPDF
-      via  externalviewers i.e. including versions 2.3 and above that support the command line (Win XP not tested).
+      Designed to be built as one common Windows 7+ x32/x64 exe that can be used with installed or portable SumatraPDF
+      via  ExternalViewers i.e. including versions 2.3 and above, that support the command line (Win XP not tested).
       Also note that on 7 the Edge window size could be larger by a similar factor so may need values to be adjusted.
 
 NOTE: If no filename is supplied, DuckAI Text Workbench opens at the top-left of the screen with an empty source
