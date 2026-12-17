@@ -62,6 +62,13 @@ Slowly migrated some updated "Addins" from https://github.com/GitHubRulesOK/MyNo
 2025 /2026 
 Multiple additions and updates. This folder has those related to SumatraPDF.exe command line or its settings.txt file, the plus folder contains those generally called internally.  
 
+ Addition **NEW
+---
+
+# [DuckAI.cmd](https://github.com/GitHubRulesOK/SumatraPDF-Plus/edit/master/DuckAI.cmd)
+Allows free use of online AI without Login but with continuity when you add chatIDs (all the power of ChatGPT basic and others without an account)
+
+
 PicColo###.hta (was replaced by an exe. However that was in turn replaced by internal functions, thus these are due to be downrated).
 ---
 A range of small coloured instruments :-)
@@ -106,13 +113,13 @@ In 3.6 and later you can use a key to call it and change more than just "Highlig
 ```
 In 3.4.6 you could use it to change "TextIconColor" and in 3.5 "StrikeOutColor"  or  "SquigglyColor" and could be adapted for 3.6+ for set annotation values such as "FreeTextSize"  
 
-PutImage **NEW
+PutImage
 ---
 This is a proof of concept that a native notepad text file can build a DDE query tool so as to DDE [GetMousePos] in SumatraPDF Reader.
 It does use SumatraPDF-tool.exe to run a JavaScript that does the editing. However the method can be adapted to make multiple queries or like [Measure](https://github.com/GitHubRulesOK/SumatraPDF-Plus/tree/master/Plus#measure-new) provide a floating utility.  
 ![PutImage](https://github.com/GitHubRulesOK/SumatraPDF-Plus/blob/master/Images/PutImage.png)
 
-PutText **NEW
+PutText
 ---
 This is basically an example of using a contents Text overlay similar to above Image Overlay method and using the same methods and scripting. This is NOT the same as annotation or OCG overlays as it adds a secondary text layer over ONE page. NOTE for overlay multiple page use the script file direct it will via script be more efficient for say a "DRAFT" watermark on all pages.
 
