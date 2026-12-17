@@ -65,7 +65,7 @@ Multiple additions and updates. This folder has those related to SumatraPDF.exe 
  Addition **NEW
 ---
 
-# [DuckAI.cmd](https://github.com/GitHubRulesOK/SumatraPDF-Plus/edit/master/DuckAI.cmd)
+# [DuckAI.cmd](https://github.com/GitHubRulesOK/SumatraPDF-Plus/blob/master/DuckAI.cmd)
 Allows free use of online AI without Login but with continuity when you add chatIDs (all the power of ChatGPT basic and others without an account)
 
 
