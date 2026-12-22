@@ -9,6 +9,8 @@ pause
 REM IMPORTANT We use exit cmd before the NOTE:s
 exit /b
 
+This Open Source is from https://github.com/GitHubRulesOK/SumatraPDF-Plus/raw/refs/heads/master/DuckAI.cmd
+
 This file is a means to provide a WinForm Dialog for online DuckAI with a range of prepared prompts and maintain a persistance
  betwen sessions. At present it only stores theose IDs in a LastInFirstOut (LIFO) file using one entry, so no session manager.
  BEWARE a new manual entry could overwite a prior saved one so you may need to monitor that, as it was a last minute addition.
