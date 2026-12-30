@@ -3,7 +3,7 @@ REM IMPORTANT DO NOT remove the c# comment marker above (/*) even though CMD wil
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc /nologo /target:winexe /platform:x86 "%~0"
 
 Echo If no error messages shown above, then this cmd should have built "%~dpn0.exe"
-if exist "%~dpn0.exe" echo "%~dpn0.exe" is now present so needs a config.ini with settings in same folder.
+if exist "%~dpn0.exe" echo "%~dpn0.exe" is now present so needs a config.ini with settings and a sample.pdf in same folder.
 pause
 
 REM IMPORTANT We use exit cmd before the NOTE:s
