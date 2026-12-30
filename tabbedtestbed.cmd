@@ -1,9 +1,15 @@
 /*&cls&echo off
 REM IMPORTANT DO NOT remove the c# comment marker above (/*) even though CMD will grumble that it is not a command
+cd /d "%~dp0"
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc /nologo /target:winexe /platform:x86 "%~0"
 
 Echo If no error messages shown above, then this cmd should have built "%~dpn0.exe"
 if exist "%~dpn0.exe" echo "%~dpn0.exe" is now present so needs a config.ini with settings and a sample.pdf in same folder.
+
+if exist "%~dpn0.exe" (
+if not exist "%~dp0config.ini" echo [Versions]>config.ini && echo 3.7.pre-rel installed="c:\program files\sumatrapdf\sumatrapdf.exe">>config.ini
+)
+if not exist "%~dp0sample.pdf" echo please add a sample.pdf to "%~dp0"
 pause
 
 REM IMPORTANT We use exit cmd before the NOTE:s
@@ -124,11 +130,17 @@ private void OnFormClosing(object sender, FormClosingEventArgs e)
 
         foreach (string line in File.ReadAllLines(IniPath))
         {
-            if (line.StartsWith("[") || string.IsNullOrWhiteSpace(line)) continue;
-            string[] parts = line.Split('=');
-            if (parts.Length == 2)
+            string trimmed = line.Trim();
+            if (trimmed.StartsWith("[") || string.IsNullOrWhiteSpace(trimmed)) continue;
+            int separator = trimmed.IndexOf('=');
+            if (separator < 1) continue;
+            string version = trimmed.Substring(0, separator).Trim();
+            string exePath = trimmed.Substring(separator + 1).Trim();
+            // Remove any surrounding quotation marks
+            exePath = exePath.Trim('"');
+            if (!string.IsNullOrWhiteSpace(version) && !string.IsNullOrWhiteSpace(exePath))
             {
-                versionPaths[parts[0].Trim()] = parts[1].Trim();
+                versionPaths[version] = exePath;
             }
         }
     }
@@ -153,9 +165,10 @@ private Dictionary<TabPage, Process> tabProcesses = new Dictionary<TabPage, Proc
 
 private void AddTab(string version, string relativeExePath)
 {
-    string exePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativeExePath);
+    string exePath = Path.IsPathRooted(relativeExePath)
+        ? relativeExePath : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativeExePath);
     string filePath = @"Sample.pdf";
-
+    if (!File.Exists(exePath)) { MessageBox.Show("Executable not found:\n" + exePath); return; }
     var tabPage = new TabPage(version + ": " + Path.GetFileName(filePath));
     tabControl.TabPages.Add(tabPage);
     tabControl.SelectedTab = tabPage;
