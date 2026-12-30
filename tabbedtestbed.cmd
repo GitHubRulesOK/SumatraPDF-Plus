@@ -9,7 +9,7 @@ pause
 REM IMPORTANT We use exit cmd before the NOTE:s
 exit /b
 
-This Open Source is from https://github.com/GitHubRulesOK/SumatraPDF-Plus/raw/refs/heads/master/DuckAI.cmd
+This Open Source is from https://github.com/GitHubRulesOK/SumatraPDF-Plus/blob/master/tabbedtestbed.cmd
 
 This file is a means to demonstrate a WinForm Tabbed Dialog for showing how sumatraPDF can be embeded
  from version 2 to 4 and is usually used with several versions to compare their behaviours (note DDE will not be available)
