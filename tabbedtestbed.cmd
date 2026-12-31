@@ -15,18 +15,19 @@ pause
 REM IMPORTANT We use exit cmd before the NOTE:s
 exit /b
 
+NOTE:
 This Open Source is from https://github.com/GitHubRulesOK/SumatraPDF-Plus/blob/master/tabbedtestbed.cmd
 
 This file is a means to demonstrate a WinForm Tabbed Dialog for showing how sumatraPDF can be embeded from
-version 1.4 (2011) to NG (2027) and is usually used with several versions to compare their behaviours (note DDE will not be available in plugin mode)
-
-It expects a companion file with the different paths to usually portable exe's such as
+version 1.4 (2011) to NG (2027) and is usually used with several versions to compare their abilities/behaviours.
+Note DDE interoperations will not be available whilst SumatraPDF is in plugin (partial restricted) mode.
+ 
+It expects a companion file with the different paths pointing to usually portable exe's such as (in reverse order)
 
 [Versions]
 3.7-NewGen latest=L:\SumatraPDF\NG\2027-01-01\rel\SumatraPDF.exe
 3.7.pre-rel latest=L:\SumatraPDF\Latest\x32\SumatraPDF.exe
 3.6.17059x32 previous=L:\SumatraPDF\17059\SumatraPDF-prerel-32.exe
-
 
 
 Important do not remove this next line as it marks the start of the executable code
