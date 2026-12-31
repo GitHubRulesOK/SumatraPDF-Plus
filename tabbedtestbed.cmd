@@ -29,6 +29,11 @@ It expects a companion file with the different paths pointing to usually portabl
 3.7.pre-rel latest=L:\SumatraPDF\Latest\x32\SumatraPDF.exe
 3.6.17059x32 previous=L:\SumatraPDF\17059\SumatraPDF-prerel-32.exe
 
+History:
+Was intended for use in Firefox 32 bit browsers from 2011 but also seen used in File Commanders based on Lister.WLX
+Support for  Browsers was not continued past version 2.5.2 but some like PaleMoon even in 2027 can use 32 bit or 64 bit
+plugin mode see https://github.com/GitHubRulesOK/SumatraPDF-Plus/tree/master/2.5%20Legacy%20Browser%20Plugin
+Notable changes may be noticed after SumatraPDF versions 3.2 and 3.5.
 
 Important do not remove this next line as it marks the start of the executable code
 */
