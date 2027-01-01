@@ -5,33 +5,43 @@
 ' then the clipbord will have ﻿`Hello World` but option 3 will be ﻿`HELLO WORLD` or 1= `﻿Hello world` (and 4 = `﻿hello world` )
 
 ' The expected input above is a "Quoted string" but with SumatraPDF that can be a "$${selection}"
+
 ' For example SelectionHandlers [
 '	[
-'		Exe = C:\Users\WDAGUtilityAccount\Downloads\TextCase.vbs sentence "$${selection}"
-
+'		Exe = "C:\Users\YOUR Account\Downloads\TextCase.vbs" sentence "$${selection}"
+'		Name = ChangeCase
+'		Key = Ctrl + X
+'		SelectToolbarNameOrSvg = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"  stroke-linecap="round" ><path d="M3 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M10 12v7" /><path d="M14 19v-10.5a3.5 3.5 0 0 1 7 0v10.5M14 13h7" /><path d="M5 5l-2 2 l2 2M4 7 h7M9 5 l2 2 l-2 2" /></svg>
+'	]
 
 Option Explicit
 Dim sh, mode, txt, result, obj
 Set sh = CreateObject("WScript.Shell")
+txt = "" : mode = ""
 
 ' Read command-line arguments if supplied
 If WScript.Arguments.Count >= 2 Then
     mode = LCase(WScript.Arguments(0))
     txt = WScript.Arguments(1)
 ElseIf WScript.Arguments.Count = 1 Then
-    ' One argument means text was supplied, ask for case
+    ' One argument means text OR case was supplied
     txt = WScript.Arguments(0)
-    mode = ""
-Else
-    ' No arguments: ask for text
-    txt = InputBox("Enter or paste the text to convert:", _
-                   "Text Case Changer")
-    If txt = "" Then WScript.Quit
-    mode = ""
+    mode = WScript.Arguments(0)
+        If mode = "lower" Or mode = "upper" Or mode = "sentence" Or mode = "title" Then
+            txt = ""
+        End If
 End If
 
-' Ask for case only when not supplied
+If txt = "" Then
+    ' No txt argument: ask for text
+    txt = InputBox("Enter or paste the text to convert:" , mode & " Text Case Changer")
+    If txt = "" Then WScript.Quit
+
+End If
+
+
 If mode = "" Then
+    ' No mode argument: ask for mode
     mode = InputBox( _
         "Choose conversion:" & vbCrLf & vbCrLf & _
         "1 = Sentence case" & vbCrLf & _
