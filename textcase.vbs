@@ -40,7 +40,6 @@ If txt = "" Then
 
 End If
 
-
 If mode = "" Then
     ' No mode argument: ask for mode
     mode = InputBox( _
