@@ -4,7 +4,8 @@
 ' For example to ask what to do with hello world run TextCase.vbs "hello world" and select option 2
 ' then the clipbord will have ﻿`Hello World` but option 3 will be ﻿`HELLO WORLD` or 1= `﻿Hello world` (and 4 = `﻿hello world` )
 
-' The expected input above is a "Quoted string" but with SumatraPDF that can be a "$${selection}"
+' The expected input above is a "Quoted string" ESPECIALLY if it contains spaces.
+' However,  with SumatraPDF that can be a "$${selection}"
 
 ' For example SelectionHandlers [
 '	[
@@ -76,15 +77,11 @@ fso.DeleteFile tempFile
 MsgBox "Converted text copied to clipboard:" & vbCrLf & vbCrLf & result, vbInformation, "Text Case Changer"
 
 Function IsLetter(ch)
-    Dim n
-    n = Asc(LCase(ch))
-    IsLetter = (n >= 97 And n <= 122)
+    IsLetter = (LCase(ch) <> UCase(ch))
 End Function
 
 Function IsAlphaNumeric(ch)
-    Dim n
-    n = Asc(UCase(ch))
-    IsAlphaNumeric = ((n >= 65 And n <= 90) Or (n >= 48 And n <= 57))
+    IsAlphaNumeric = (LCase(ch) <> UCase(ch)) Or (ch >= "0" And ch <= "9")
 End Function
 
 Function SentenceCase(s)
